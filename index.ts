@@ -29,7 +29,7 @@ import { abortPendingFetches, markSessionActive } from "./src/tools/prefetch.ts"
 import { buildSearchTool } from "./src/tools/search.ts";
 import { buildXSearchTool } from "./src/tools/x-search.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 export default async function piGlean(pi: ExtensionAPI): Promise<void> {
   // The project layer is deliberately excluded here: extensions load before any

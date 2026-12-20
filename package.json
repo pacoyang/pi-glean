@@ -1,6 +1,6 @@
 {
   "name": "pi-glean",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-config web search and URL fetching for pi — works with no API keys, and uses your ChatGPT Plus/Pro or xAI subscription for higher-quality answers when available. Plus GitHub repos, PDFs, YouTube, and video frames.",
   "keywords": [
     "chatgpt",

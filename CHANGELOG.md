@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-20
+
 ### Fixed
 
 - xAI searches on a Grok subscription failed with HTTP 426 because the pinned
@@ -87,5 +89,6 @@ box with no credentials, and behaving identically on macOS and Linux.
   `/glean-search` browses stored results. `Ctrl+Shift+W` toggles a live
   activity panel.
 
-[Unreleased]: https://github.com/pacoyang/pi-glean/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/pacoyang/pi-glean/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/pacoyang/pi-glean/releases/tag/v0.1.1
 [0.1.0]: https://github.com/pacoyang/pi-glean/releases/tag/v0.1.0
