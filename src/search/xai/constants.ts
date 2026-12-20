@@ -5,9 +5,13 @@
  * proxy authenticates the caller as well as the token, and without these it
  * accepts the connection and never answers — a five-minute stall rather than an
  * error.
+ *
+ * The proxy also enforces a minimum version and answers HTTP 426 below it, so
+ * the version has to be bumped from time to time. The current release is at
+ * https://x.ai/cli/stable.
  */
 export const GROK_CLI_PROXY_HOST = "cli-chat-proxy.grok.com";
-export const GROK_CLI_VERSION = "0.2.101";
+export const GROK_CLI_VERSION = "1.0.116";
 export const GROK_CLI_CLIENT_IDENTIFIER = "grok-shell";
 export const GROK_CLI_TOKEN_AUTH = "xai-grok-cli";
 

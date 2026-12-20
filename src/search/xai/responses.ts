@@ -136,6 +136,9 @@ export async function callXaiResponses(
       // Pinned model names make an upstream rename our problem; the hint below
       // names the override rather than leaving a bare 400.
       const unknownModel = /model not found/i.test(text);
+      // The proxy's own advice is `grok update`, which cannot help: the version
+      // it rejected is the one pinned here, not an installed CLI.
+      const outdatedClient = response.status === 426 && isGrokCliProxyBaseUrl(baseUrl);
       throw new GleanError(
         classifyHttpStatus(response.status),
         `xAI Responses API HTTP ${response.status}: ${formatHttpErrorBody(text)}`,
@@ -148,6 +151,13 @@ export async function callXaiResponses(
                   "Set search.xai.webSearchModel (or xSearchModel) in pi-glean.json. Note that " +
                   "the /v1/models listing is not authoritative — it omits working aliases — so " +
                   "a name absent from it may still be accepted.",
+              }
+            : {}),
+          ...(outdatedClient
+            ? {
+                hint:
+                  `pi-glean identifies itself as Grok CLI ${GROK_CLI_VERSION}, which xAI no longer ` +
+                  "accepts. Update pi-glean; running `grok update` has no effect on it.",
               }
             : {}),
         },

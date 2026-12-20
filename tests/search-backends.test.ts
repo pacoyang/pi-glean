@@ -469,6 +469,23 @@ describe("grok cli proxy", () => {
     assert.equal(fake.requests[0]?.headers["x-grok-client-identifier"], "grok-shell");
     assert.equal(fake.requests[0]?.headers.authorization, "Bearer token");
   });
+
+  it("points a rejected client version at pi-glean, not at the Grok CLI", async () => {
+    const fake = fakeFetch(() =>
+      jsonResponse({ error: "Your Grok CLI version (0.2.101) is outdated." }, 426),
+    );
+    await assert.rejects(
+      runXaiWebSearch(
+        "token",
+        { query: "q" },
+        { baseUrl: "https://cli-chat-proxy.grok.com/v1", fetchImpl: fake.fetch },
+      ),
+      (error: unknown) =>
+        error instanceof GleanError &&
+        error.status === 426 &&
+        /Update pi-glean/.test(error.hint ?? ""),
+    );
+  });
 });
 
 describe("refusing an unsearched answer", () => {

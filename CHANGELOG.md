@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- xAI searches on a Grok subscription failed with HTTP 426 because the pinned
+  Grok CLI version had fallen below the proxy's minimum. It is now 1.0.116, and
+  a future rejection says to update pi-glean rather than the Grok CLI.
+
 ## [0.1.0] — 2026-07-28
 
 First release. One extension covering search and reading, working out of the
